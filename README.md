@@ -1,1 +1,0 @@
-# League-Gallery-API
