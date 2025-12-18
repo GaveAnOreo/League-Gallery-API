@@ -230,6 +230,7 @@
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 1.5rem;
+        scroll-margin-top: 96px;
       }
 
       .loading-slot {
@@ -1124,6 +1125,10 @@
           elements.pagination.innerHTML = parts.join("");
         };
 
+        const scrollListIntoView = () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
         const goToPage = (page) => {
           const totalItems = getFilteredChampions().length;
           const totalPages = totalItems
@@ -1132,10 +1137,7 @@
           if (page < 1 || page > totalPages) return;
           state.currentPage = page;
           renderChampions();
-          elements.championList.scrollIntoView({
-            behavior: "smooth",
-            block: "start",
-          });
+          scrollListIntoView();
         };
 
         const resetFilters = () => {
